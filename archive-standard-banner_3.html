@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>康家铭 · 完整档案说明</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink:#F2617A; --pink-l:#FFF0F3; --pink-m:#FDDDE3; --pink-d:#C94460;
+  --green:#18C97A; --green-l:#EDFAF4;
+  --orange:#FF8C42; --orange-l:#FFF4EC;
+  --blue:#3B8EF5; --blue-l:#EEF5FF;
+  --red:#F24D42; --red-l:#FFF0EF;
+  --yellow:#F5C518; --yellow-l:#FFFBEA;
+  --purple:#8B5CF6; --purple-l:#F5F3FF;
+  --bg:#F2F2F7; --card:#fff;
+  --t1:#111; --t2:#6B6B6B; --t3:#AAAAAA; --border:#EBEBEB;
+  --r:16px; --rs:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{background:var(--bg);font-family:'Noto Sans SC',-apple-system,sans-serif;color:var(--t1);}
+body{max-width:390px;margin:0 auto;min-height:100vh;}
+
+/* ── STATUS / NAV ── */
+.status{background:white;padding:14px 18px 0;display:flex;justify-content:space-between;font-size:12px;font-weight:700;}
+.si{display:flex;gap:4px;font-size:11px;}
+.nav{background:white;padding:8px 18px 12px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 0 var(--border);position:sticky;top:0;z-index:100;}
+.nav-logo{display:flex;align-items:center;gap:7px;font-size:17px;font-weight:700;}
+.nav-logo-icon{width:30px;height:30px;border-radius:8px;background:var(--pink);display:flex;align-items:center;justify-content:center;font-size:16px;}
+.nav-back{font-size:15px;color:var(--pink);font-weight:500;background:none;border:none;cursor:pointer;font-family:inherit;}
+
+/* ── VIEWS ── */
+.view{display:none;} .view.show{display:block;}
+
+/* ══════════════════════════════
+   HOME VIEW — 带 BANNER 的首页片段
+══════════════════════════════ */
+
+.home-scroll{padding:14px 14px 40px;}
+
+/* ── BANNER ── */
+.banner{
+  border-radius:var(--r);
+  overflow:hidden;
+  cursor:pointer;
+  position:relative;
+  margin-bottom:14px;
+  transition:transform .18s;
+}
+.banner:active{transform:scale(.985);}
+
+/* 深色渐变背景 */
+.banner-bg{
+  background:linear-gradient(135deg,#0F0F1A 0%,#1A0A22 50%,#0A1520 100%);
+  padding:20px 18px 18px;
+  position:relative;
+  overflow:hidden;
+}
+/* 装饰光晕 */
+.banner-bg::before{
+  content:'';
+  position:absolute;top:-40px;right:-40px;
+  width:180px;height:180px;
+  background:radial-gradient(circle,rgba(242,97,122,.2) 0%,transparent 70%);
+  pointer-events:none;
+}
+.banner-bg::after{
+  content:'';
+  position:absolute;bottom:-30px;left:-30px;
+  width:140px;height:140px;
+  background:radial-gradient(circle,rgba(59,142,245,.15) 0%,transparent 70%);
+  pointer-events:none;
+}
+
+.banner-eyebrow{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(242,97,122,.2);
+  border:1px solid rgba(242,97,122,.3);
+  border-radius:20px;
+  padding:3px 10px;
+  font-size:10px;font-weight:700;color:var(--pink);
+  letter-spacing:.05em;
+  margin-bottom:12px;
+}
+
+.banner-title{
+  font-size:20px;font-weight:700;color:white;
+  line-height:1.35;margin-bottom:6px;
+}
+.banner-title span{color:var(--pink);}
+
+.banner-sub{
+  font-size:12px;color:rgba(255,255,255,.5);
+  line-height:1.7;margin-bottom:16px;
+}
+.banner-sub b{color:rgba(255,255,255,.8);}
+
+/* 三个数字 */
+.banner-nums{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:8px;margin-bottom:14px;
+}
+.banner-num{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--rs);
+  padding:10px 8px;text-align:center;
+}
+.bn-val{font-size:24px;font-weight:700;color:white;line-height:1;}
+.bn-unit{font-size:9px;color:rgba(255,255,255,.4);margin-top:3px;letter-spacing:.04em;}
+
+/* 5大板块芯片 */
+.banner-chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:16px;}
+.bchip{
+  display:flex;align-items:center;gap:4px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:20px;padding:5px 10px;
+  font-size:11px;color:rgba(255,255,255,.7);font-weight:500;
+}
+.bchip-dot{width:6px;height:6px;border-radius:50%;}
+
+/* CTA */
+.banner-cta{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--pink);
+  border-radius:var(--rs);
+  padding:12px 16px;
+}
+.banner-cta-text{font-size:13px;font-weight:700;color:white;}
+.banner-cta-sub{font-size:10px;color:rgba(255,255,255,.75);margin-top:1px;}
+.banner-cta-arrow{font-size:20px;color:white;font-weight:700;}
+
+/* context card below banner */
+.context-card{
+  background:var(--card);border-radius:var(--r);
+  padding:16px;margin-bottom:14px;
+  border:1px solid var(--border);
+}
+.cc-title{font-size:13px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.cc-body{font-size:12px;color:var(--t2);line-height:1.8;}
+.cc-body b{color:var(--t1);}
+
+/* ══════════════════════════════
+   TUTORIAL VIEW
+══════════════════════════════ */
+.tut-scroll{padding-bottom:60px;}
+
+/* HERO */
+.tut-hero{
+  background:linear-gradient(160deg,#0F0F1A 0%,#1A0A22 100%);
+  padding:24px 18px 22px;
+  position:relative;overflow:hidden;
+}
+.tut-hero::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:220px;height:220px;
+  background:radial-gradient(circle,rgba(242,97,122,.18) 0%,transparent 70%);
+}
+.tut-hero-label{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(242,97,122,.2);border:1px solid rgba(242,97,122,.3);
+  border-radius:20px;padding:3px 10px;
+  font-size:10px;font-weight:700;color:var(--pink);
+  margin-bottom:12px;
+}
+.tut-hero-title{font-size:22px;font-weight:700;color:white;line-height:1.35;margin-bottom:8px;}
+.tut-hero-title span{color:var(--pink);}
+.tut-hero-desc{font-size:13px;color:rgba(255,255,255,.55);line-height:1.75;}
+.tut-hero-desc b{color:rgba(255,255,255,.85);}
+
+/* 大数字横排 */
+.tut-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:rgba(255,255,255,.08);
+  border-top:1px solid rgba(255,255,255,.08);
+  margin-top:20px;
+}
+.tut-stat{
+  background:#0F0F1A;
+  padding:14px 8px;text-align:center;
+}
+.ts-val{font-size:28px;font-weight:700;color:var(--pink);line-height:1;}
+.ts-label{font-size:10px;color:rgba(255,255,255,.4);margin-top:4px;line-height:1.4;}
+
+/* SECTION */
+.tut-section{padding:20px 14px 0;}
+.tut-sec-header{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+.tut-sec-num{
+  width:24px;height:24px;border-radius:50%;
+  background:var(--pink);color:white;
+  font-size:12px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.tut-sec-title{font-size:15px;font-weight:700;}
+
+/* 5板块卡片列表 */
+.blocks-list{display:flex;flex-direction:column;gap:8px;}
+.block-card{
+  background:var(--card);border-radius:var(--r);
+  overflow:hidden;border:1px solid var(--border);
+}
+.block-card-header{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 16px;cursor:pointer;
+  transition:background .15s;
+}
+.block-card-header:active{background:var(--bg);}
+.block-icon{
+  width:42px;height:42px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+}
+.block-info{flex:1;}
+.block-name{font-size:14px;font-weight:700;margin-bottom:3px;}
+.block-counts{font-size:11px;color:var(--t3);}
+.block-right{text-align:right;}
+.block-items-num{font-size:18px;font-weight:700;color:var(--pink);}
+.block-items-label{font-size:10px;color:var(--t3);margin-top:1px;}
+.block-chevron{font-size:12px;color:var(--t3);transition:transform .2s;}
+.block-card.open .block-chevron{transform:rotate(180deg);}
+
+.block-body{display:none;border-top:1px solid var(--border);}
+.block-card.open .block-body{display:block;}
+
+.block-item-row{
+  display:flex;align-items:center;gap:10px;
+  padding:11px 16px;border-bottom:1px solid var(--border);
+}
+.block-item-row:last-child{border-bottom:none;}
+.bi-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.bi-name{flex:1;font-size:13px;color:var(--t1);font-weight:500;}
+.bi-count{font-size:11px;color:var(--t3);}
+.bi-tag{font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px;flex-shrink:0;}
+.tag-base{background:var(--blue-l);color:var(--blue);}
+.tag-plus{background:var(--orange-l);color:var(--orange);}
+.tag-jp{background:var(--yellow-l);color:#8A6200;}
+.tag-female{background:var(--pink-l);color:var(--pink-d);}
+
+/* 比喻说明卡 */
+.analogy-card{
+  background:var(--card);border-radius:var(--r);
+  padding:18px;margin-bottom:0;
+  border-left:4px solid var(--pink);
+}
+.analogy-title{font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.analogy-body{font-size:13px;color:var(--t2);line-height:1.85;}
+.analogy-body b{color:var(--t1);}
+.analogy-body .highlight{color:var(--pink);font-weight:700;}
+
+/* 价值三步流程 */
+.steps-list{display:flex;flex-direction:column;gap:0;}
+.step-row{
+  display:flex;gap:14px;
+  padding:16px 16px;
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  position:relative;
+}
+.step-row:first-child{border-radius:var(--r) var(--r) 0 0;}
+.step-row:last-child{border-bottom:none;border-radius:0 0 var(--r) var(--r);}
+.step-num-wrap{display:flex;flex-direction:column;align-items:center;flex-shrink:0;}
+.step-num{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--pink);color:white;
+  font-size:13px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.step-line{width:2px;flex:1;background:var(--border);margin:4px 0;}
+.step-row:last-child .step-line{display:none;}
+.step-content{flex:1;padding-top:2px;}
+.step-title{font-size:14px;font-weight:700;margin-bottom:5px;}
+.step-desc{font-size:12px;color:var(--t2);line-height:1.75;}
+.step-desc b{color:var(--t1);}
+.step-example{
+  margin-top:8px;
+  background:var(--bg);border-radius:var(--rs);
+  padding:10px 12px;
+  font-size:11px;color:var(--t2);line-height:1.7;
+  border-left:3px solid var(--pink);
+}
+.step-example b{color:var(--pink);font-weight:700;}
+
+/* 年龄精度说明 */
+.precision-card{
+  background:var(--card);border-radius:var(--r);overflow:hidden;
+}
+.pc-header{
+  background:linear-gradient(90deg,#0F0F1A,#1A102A);
+  padding:14px 16px;
+  font-size:13px;font-weight:700;color:white;
+  display:flex;align-items:center;gap:8px;
+}
+.pc-row{
+  display:flex;align-items:center;padding:12px 16px;
+  border-bottom:1px solid var(--border);gap:12px;
+}
+.pc-row:last-child{border-bottom:none;}
+.pc-age{
+  font-size:12px;font-weight:700;color:white;
+  background:var(--pink);border-radius:20px;
+  padding:3px 10px;flex-shrink:0;
+}
+.pc-content{flex:1;}
+.pc-title{font-size:12px;font-weight:600;color:var(--t1);margin-bottom:3px;}
+.pc-items{font-size:11px;color:var(--t2);line-height:1.6;}
+
+/* 底部 CTA */
+.tut-cta{
+  margin:20px 14px 0;
+  background:var(--pink);border-radius:var(--r);
+  padding:18px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;
+}
+.tut-cta-left{}
+.tut-cta-title{font-size:15px;font-weight:700;color:white;margin-bottom:3px;}
+.tut-cta-sub{font-size:12px;color:rgba(255,255,255,.75);}
+.tut-cta-btn{
+  background:white;color:var(--pink);
+  font-size:12px;font-weight:700;
+  padding:10px 16px;border-radius:20px;
+  border:none;cursor:pointer;font-family:inherit;
+  flex-shrink:0;
+}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.view.show>*{animation:fadeUp .25s ease both;}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════
+     STATUS + NAV
+═══════════════════════════ -->
+<div class="status"><span>9:41</span><div class="si"><span>●●●</span><span> WiFi </span><span>🔋</span></div></div>
+<div class="nav" id="main-nav">
+  <div class="nav-logo"><div class="nav-logo-icon">🏥</div>康家铭</div>
+  <div style="width:40px;"></div>
+</div>
+
+<!-- ═══════════════════════════
+     VIEW 1: 首页（含 BANNER）
+═══════════════════════════ -->
+<div class="view show" id="view-home">
+<div class="home-scroll">
+
+  <!-- ★ BANNER 入口 -->
+  <div class="banner" onclick="openTutorial()">
+    <div class="banner-bg">
+      <div class="banner-eyebrow">📋 康家铭健康档案标准</div>
+
+      <div class="banner-title">
+        一份<span>完整的体检档案</span><br>究竟应该长什么样？
+      </div>
+      <div class="banner-sub">
+        大多数人做完体检后感觉"查了但不知道查了什么"。<br>
+        康家铭为你整理了一份<b>科学完整的标准框架</b>，帮你看清楚自己到底查了多少、还差多少。
+      </div>
+
+      <!-- 3个数字 -->
+      <div class="banner-nums">
+        <div class="banner-num">
+          <div class="bn-val">5</div>
+          <div class="bn-unit">大板块</div>
+        </div>
+        <div class="banner-num">
+          <div class="bn-val">27</div>
+          <div class="bn-unit">个大项</div>
+        </div>
+        <div class="banner-num">
+          <div class="bn-val">124</div>
+          <div class="bn-unit">个小项</div>
+        </div>
+      </div>
+
+      <!-- 5板块芯片 -->
+      <div class="banner-chips">
+        <div class="bchip"><div class="bchip-dot" style="background:#3B8EF5"></div>基础体征</div>
+        <div class="bchip"><div class="bchip-dot" style="background:#F24D42"></div>血液检查</div>
+        <div class="bchip"><div class="bchip-dot" style="background:#18C97A"></div>影像检查</div>
+        <div class="bchip"><div class="bchip-dot" style="background:#8B5CF6"></div>肿瘤标志物</div>
+        <div class="bchip"><div class="bchip-dot" style="background:#F5C518"></div>专项检查</div>
+      </div>
+
+      <!-- CTA -->
+      <div class="banner-cta">
+        <div>
+          <div class="banner-cta-text">查看完整档案说明教程</div>
+          <div class="banner-cta-sub">了解每一项检查的意义与必要性</div>
+        </div>
+        <div class="banner-cta-arrow">›</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 补充说明 -->
+  <div class="context-card">
+    <div class="cc-title">💡 为什么需要一个标准框架？</div>
+    <div class="cc-body">
+      不同医院、不同套餐的体检报告格式五花八门，就像每个人的简历各式各样。<br><br>
+      康家铭做的事情，是把你上传的所有报告<b>统一整理成一份标准档案</b>——告诉你完整的体检应该有什么，你做了哪些，还差哪些，哪些有异常。
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════
+     VIEW 2: 教程页
+═══════════════════════════ -->
+<div class="view" id="view-tutorial">
+<div class="tut-scroll">
+
+  <!-- HERO -->
+  <div class="tut-hero">
+    <div class="tut-hero-label">📋 康家铭档案标准</div>
+    <div class="tut-hero-title">一份<span>完整的体检档案</span><br>应该包含什么</div>
+    <div class="tut-hero-desc">
+      康家铭参考国内外体检标准，制定了一套<b>5大板块·27大项·124小项</b>的完整框架。无论你在哪家医院做的体检，我们都帮你对齐到这份标准，让你一眼看清自己的健康全貌。
+    </div>
+    <div class="tut-stats">
+      <div class="tut-stat">
+        <div class="ts-val">5</div>
+        <div class="ts-label">大板块<br>系统分类</div>
+      </div>
+      <div class="tut-stat">
+        <div class="ts-val">27</div>
+        <div class="ts-label">个大项<br>检查维度</div>
+      </div>
+      <div class="tut-stat">
+        <div class="ts-val">124</div>
+        <div class="ts-label">个小项<br>具体指标</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: 5大板块 -->
+  <div class="tut-section">
+    <div class="tut-sec-header">
+      <div class="tut-sec-num">1</div>
+      <div class="tut-sec-title">5大板块，覆盖完整身体系统</div>
+    </div>
+    <div class="blocks-list">
+
+      <div class="block-card" id="bc1">
+        <div class="block-card-header" onclick="toggleBlock('bc1')">
+          <div class="block-icon" style="background:#EEF5FF">📏</div>
+          <div class="block-info">
+            <div class="block-name">基础体征</div>
+            <div class="block-counts">3大项 · 18小项</div>
+          </div>
+          <div class="block-right">
+            <div class="block-items-num">18</div>
+            <div class="block-items-label">小项</div>
+          </div>
+          <div class="block-chevron">▾</div>
+        </div>
+        <div class="block-body">
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--blue)"></div><div class="bi-name">身高·体重·BMI·腰围</div><span class="bi-tag tag-base">基础</span></div>
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--blue)"></div><div class="bi-name">血压·心率·体脂率</div><span class="bi-tag tag-base">基础</span></div>
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--orange)"></div><div class="bi-name">动脉硬化检测 ABI/PWV</div><span class="bi-tag tag-jp">日本常规</span></div>
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--blue)"></div><div class="bi-name">视力·色觉·眼底检查</div><span class="bi-tag tag-base">基础</span></div>
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--blue)"></div><div class="bi-name">听力筛查</div><span class="bi-tag tag-base">基础</span></div>
+        </div>
+      </div>
+
+      <div class="block-card" id="bc2">
+        <div class="block-card-header" onclick="toggleBlock('bc2')">
+          <div class="block-icon" style="background:#FFF0EF">🩸</div>
+          <div class="block-info">
+            <div class="block-name">血液检查</div>
+            <div class="block-counts">8大项 · 42小项</div>
+          </div>
+          <div class="block-right">
+            <div class="block-items-num">42</div>
+            <div class="block-items-label">小项</div>
+          </div>
+          <div class="block-chevron">▾</div>
+        </div>
+        <div class="block-body">
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--red)"></div><div class="bi-name">血常规 CBC · 18项</div><span class="bi-tag tag-base">基础</span></div>
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--red)"></div><div class="bi-name">肝功能 · ALT/AST/GGT等</div><span class="bi-tag tag-base">基础</span></div>
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--red)"></div><div class="bi-name">肾功能 · 肌酐/尿素氮/尿酸</div><span class="bi-tag tag-base">基础</span></div>
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--red)"></div><div class="bi-name">血脂四项 · TC/LDL/HDL/TG</div><span class="bi-tag tag-base">基础</span></div>
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--red)"></div><div class="bi-name">空腹血糖 / 糖化血红蛋白</div><span class="bi-tag tag-base">基础</span></div>
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--orange)"></div><div class="bi-name">甲状腺功能 TSH/T3/T4</div><span class="bi-tag tag-plus">进阶</span></div>
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--yellow)"></div><div class="bi-name">炎症指标 CRP / 同型半胱氨酸</div><span class="bi-tag tag-jp">日本常规</span></div>
+        </div>
+      </div>
+
+      <div class="block-card" id="bc3">
+        <div class="block-card-header" onclick="toggleBlock('bc3')">
+          <div class="block-icon" style="background:#EDFAF4">🫁</div>
+          <div class="block-info">
+            <div class="block-name">影像检查</div>
+            <div class="block-counts">5大项 · 15小项</div>
+          </div>
+          <div class="block-right">
+            <div class="block-items-num">15</div>
+            <div class="block-items-label">小项</div>
+          </div>
+          <div class="block-chevron">▾</div>
+        </div>
+        <div class="block-body">
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--green)"></div><div class="bi-name">胸部 X 光（正位）</div><span class="bi-tag tag-base">基础</span></div>
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--green)"></div><div class="bi-name">腹部 B 超（肝胆胰脾肾）</div><span class="bi-tag tag-base">基础</span></div>
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--green)"></div><div class="bi-name">心电图（静息）</div><span class="bi-tag tag-base">基础</span></div>
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--orange)"></div><div class="bi-name">低剂量肺部 CT（LDCT）</div><span class="bi-tag tag-plus">40岁+</span></div>
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--yellow)"></div><div class="bi-name">胃镜 / 幽门螺旋杆菌检测</div><span class="bi-tag tag-jp">日本重点</span></div>
+        </div>
+      </div>
+
+      <div class="block-card" id="bc4">
+        <div class="block-card-header" onclick="toggleBlock('bc4')">
+          <div class="block-icon" style="background:#F5F3FF">🔬</div>
+          <div class="block-info">
+            <div class="block-name">肿瘤标志物</div>
+            <div class="block-counts">6大项 · 28小项</div>
+          </div>
+          <div class="block-right">
+            <div class="block-items-num">28</div>
+            <div class="block-items-label">小项</div>
+          </div>
+          <div class="block-chevron">▾</div>
+        </div>
+        <div class="block-body">
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--purple)"></div><div class="bi-name">AFP（肝癌）· CEA（消化道）</div><span class="bi-tag tag-base">基础</span></div>
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--purple)"></div><div class="bi-name">PSA / f-PSA（前列腺·男）</div><span class="bi-tag tag-base">基础</span></div>
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--yellow)"></div><div class="bi-name">CA19-9（胰腺癌）</div><span class="bi-tag tag-jp">日本必查</span></div>
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--yellow)"></div><div class="bi-name">CYFRA21-1 · ProGRP（肺癌）</div><span class="bi-tag tag-jp">日本必查</span></div>
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--pink)"></div><div class="bi-name">CA125（卵巢癌·女）</div><span class="bi-tag tag-female">女性</span></div>
+        </div>
+      </div>
+
+      <div class="block-card" id="bc5">
+        <div class="block-card-header" onclick="toggleBlock('bc5')">
+          <div class="block-icon" style="background:#FFFBEA">🧬</div>
+          <div class="block-info">
+            <div class="block-name">专项检查</div>
+            <div class="block-counts">5大项 · 21小项</div>
+          </div>
+          <div class="block-right">
+            <div class="block-items-num">21</div>
+            <div class="block-items-label">小项</div>
+          </div>
+          <div class="block-chevron">▾</div>
+        </div>
+        <div class="block-body">
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--yellow)"></div><div class="bi-name">骨密度检测 DXA</div><span class="bi-tag tag-plus">35岁+</span></div>
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--pink)"></div><div class="bi-name">乳腺超声 + 钼靶（女）</div><span class="bi-tag tag-female">女性</span></div>
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--pink)"></div><div class="bi-name">宫颈 HPV + TCT（女）</div><span class="bi-tag tag-female">女性</span></div>
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--yellow)"></div><div class="bi-name">癌症易感基因检测</div><span class="bi-tag tag-jp">终身一次</span></div>
+          <div class="block-item-row"><div class="bi-dot" style="background:var(--orange)"></div><div class="bi-name">肠镜（首次）· 便隐血</div><span class="bi-tag tag-plus">35岁+</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 2: 核心价值3步 -->
+  <div class="tut-section">
+    <div class="tut-sec-header">
+      <div class="tut-sec-num">2</div>
+      <div class="tut-sec-title">康家铭帮你做的三件事</div>
+    </div>
+    <div class="steps-list">
+
+      <div class="step-row">
+        <div class="step-num-wrap">
+          <div class="step-num">①</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-title">告诉你一份完整档案应该是什么样</div>
+          <div class="step-desc">
+            大多数人根本不知道一份合格的体检报告应该包含什么内容。有人做的是社康免费体检，有人花了几千块，<b>但分不清差距在哪里</b>。
+          </div>
+          <div class="step-example">
+            就像你去公司面试，不管你的简历做得多漂亮，公司都会让你重新填一份标准表格。<b>康家铭的标准框架就是那份表格</b>——统一格式，一目了然。
+          </div>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num-wrap">
+          <div class="step-num">②</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-title">把你历年报告整理进这个框架</div>
+          <div class="step-desc">
+            你上传的所有体检报告，无论来自哪家医院、什么格式，系统都会<b>自动识别并归入标准框架</b>，告诉你：做了哪些、缺了哪些、哪些有异常。
+          </div>
+          <div class="step-example">
+            <b>完成率 94% · 已检 132项 · 从未检查 8项 · 异常 5项</b><br>一个数字，让你对自己的健康状况一眼心里有数。
+          </div>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num-wrap">
+          <div class="step-num">③</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-title">多指标联合分析，给出行动建议</div>
+          <div class="step-desc">
+            不是单看某一项"是否超标"，而是把<b>多个相关指标放在一起看趋势</b>——就像医生真正看报告的方式。
+          </div>
+          <div class="step-example">
+            LDL↑ + 总胆固醇↑ + 尿酸↑ + 脂肪肝 → <b>代谢综合征早期风险</b>，建议3个月内复查血脂。不是"某项偏高，定期复查"，而是有具体结论和行动。
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 3: 年龄精度说明 -->
+  <div class="tut-section">
+    <div class="tut-sec-header">
+      <div class="tut-sec-num">3</div>
+      <div class="tut-sec-title">不同年龄，不是查不同器官</div>
+    </div>
+    <div class="analogy-card">
+      <div class="analogy-title">💡 老板特别说明</div>
+      <div class="analogy-body">
+        很多人以为"年龄越大，查的器官越多"。其实不是这样的。<br><br>
+        <b>正确的理解是：</b>所有年龄段都要检查同样的身体系统，只是随着年龄增长，<span class="highlight">检查的手段更精细、频率更密集</span>。<br><br>
+        比如同样是肺部检查：<b>30岁</b>做胸部X光就够了；<b>40岁以后</b>建议改用低剂量CT——不是多查了什么，而是看得更清楚了。
+      </div>
+    </div>
+    <div style="height:10px;"></div>
+    <div class="precision-card">
+      <div class="pc-header">📅 年龄段精度对比</div>
+      <div class="pc-row">
+        <span class="pc-age">20–34岁</span>
+        <div class="pc-content">
+          <div class="pc-title">建立基础档案</div>
+          <div class="pc-items">血常规·血脂·血糖·基础影像·妇科年检</div>
+        </div>
+      </div>
+      <div class="pc-row">
+        <span class="pc-age">35–50岁</span>
+        <div class="pc-content">
+          <div class="pc-title">手段精度升级</div>
+          <div class="pc-items">X光→低剂量CT · 心电图→心脏彩超 · 补加肿瘤标志物 · 骨密度首次检测</div>
+        </div>
+      </div>
+      <div class="pc-row">
+        <span class="pc-age" style="background:var(--t1);">50岁以上</span>
+        <div class="pc-content">
+          <div class="pc-title">全面加密监测</div>
+          <div class="pc-items">所有系统年度升级 · 肠镜每5年 · 全套肿瘤标志物 · 颈动脉超声</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部 CTA -->
+  <div class="tut-cta" onclick="alert('跳转至上传报告')">
+    <div class="tut-cta-left">
+      <div class="tut-cta-title">上传你的第一份体检报告</div>
+      <div class="tut-cta-sub">系统自动对比，告诉你完成了多少</div>
+    </div>
+    <button class="tut-cta-btn">开始上传</button>
+  </div>
+
+  <div style="height:30px;"></div>
+</div>
+</div>
+
+<!-- BOTTOM TAB -->
+<div style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:390px;background:white;border-top:1px solid var(--border);display:flex;padding:8px 0 22px;z-index:200;">
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-size:10px;color:var(--pink);font-weight:500;" onclick="goHome()"><span style="font-size:22px;">🏠</span>首页</div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-size:10px;color:var(--t3);font-weight:500;"><span style="font-size:22px;">📋</span>健康档案</div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-size:10px;color:var(--t3);font-weight:500;"><span style="font-size:22px;">📤</span>上传报告</div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-size:10px;color:var(--t3);font-weight:500;"><span style="font-size:22px;">👤</span>个人中心</div>
+</div>
+
+<script>
+function openTutorial(){
+  document.getElementById('view-home').classList.remove('show');
+  document.getElementById('view-tutorial').classList.add('show');
+  document.getElementById('main-nav').innerHTML = `
+    <button class="nav-back" onclick="goHome()">‹ 返回</button>
+    <div style="font-size:16px;font-weight:700;">档案标准说明</div>
+    <div style="width:40px;"></div>
+  `;
+  window.scrollTo(0,0);
+}
+function goHome(){
+  document.getElementById('view-tutorial').classList.remove('show');
+  document.getElementById('view-home').classList.add('show');
+  document.getElementById('main-nav').innerHTML = `
+    <div class="nav-logo"><div class="nav-logo-icon">🏥</div>康家铭</div>
+    <div style="width:40px;"></div>
+  `;
+  window.scrollTo(0,0);
+}
+function toggleBlock(id){
+  const card = document.getElementById(id);
+  card.classList.toggle('open');
+}
+</script>
+</body>
+</html>
